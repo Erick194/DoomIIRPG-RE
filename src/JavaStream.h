@@ -21,7 +21,6 @@ private:
     int field_0x0;
     int field_0x4;
     
-    uint32_t cursor;
     FILE* file;
     int fileSize;
     int field_0x28;
@@ -29,6 +28,7 @@ private:
 public:
 	static constexpr int LOADTYPE_RESOURCE = 5;
 	static constexpr int LOADTYPE_FILE = 6;
+    uint32_t cursor;
     uint8_t* data;
     
 	// Constructor
@@ -89,3 +89,4 @@ public:
 };
 
 #endif
+
