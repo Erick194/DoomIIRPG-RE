@@ -28,8 +28,14 @@ int main(int argc, char* args[]) {
 
     int		UpTime = 0;
     
-    ZipFile zipFile;
-    zipFile.openZipFile("Doom 2 RPG.ipa");
+    std::string ipa_file = "Doom 2 RPG.ipa";
+    if (argc == 2) {
+        ipa_file = args[1];
+    }
+
+	ZipFile zipFile;
+    printf("Loading game data from %s\n", ipa_file.c_str());
+    zipFile.openZipFile(ipa_file.c_str());
 
 	SDLGL sdlGL;
 	sdlGL.Initialize();
@@ -128,4 +134,5 @@ void drawView(SDLGL *sdlGL) {
 
     SDL_GL_SwapWindow(sdlGL->window);  // Swap the window/pBmp to display the result.
     
+
 }
