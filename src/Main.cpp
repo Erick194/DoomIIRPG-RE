@@ -2,6 +2,13 @@
 #include <stdio.h>
 #include <stdlib.h>
 
+#ifdef _WIN32
+#include <direct.h>
+#define chdir _chdir
+#else
+#include <unistd.h>
+#endif
+
 #include <SDL.h>
 #include "SDLGL.h"
 #include "ZipFile.h"
@@ -27,7 +34,13 @@ void drawView(SDLGL* sdlGL);
 int main(int argc, char* args[]) {
 
     int		UpTime = 0;
-    
+
+    char* basePath = SDL_GetBasePath();
+    if (basePath) {
+        chdir(basePath);
+        SDL_free(basePath);
+    }
+
     ZipFile zipFile;
     zipFile.openZipFile("Doom 2 RPG.ipa");
 
@@ -96,10 +109,8 @@ void drawView(SDLGL *sdlGL) {
         lastTimems = CAppContainer::getInstance()->getTimeMS();
     }
 
-    SDL_GetWindowSize(sdlGL->window, &cx, &cy);
-    if (w != cx || h != cy) {
-        w = cx; h = cy;
-    }
+    SDL_GL_GetDrawableSize(sdlGL->window, &cx, &cy);
+    w = cx; h = cy;
 
     glViewport(0, 0, (GLsizei)w, (GLsizei)h);
     glDisable(GL_DEPTH_TEST);
